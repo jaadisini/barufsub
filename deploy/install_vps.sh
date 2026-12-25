@@ -7,7 +7,7 @@ set -euo pipefail
 INSTALL_DIR="/opt/fsub-v2"
 BIN_PATH="$INSTALL_DIR/bin/fsub-server"
 SERVICE_NAME="fsub-server"
-GITHUB_REPO="${GITHUB_REPO:-jaadisini/barufsub}"
+GITHUB_REPO="${GITHUB_REPO:-faridSrydi/fsubv2}"
 RELEASE_TAG="${RELEASE_TAG:-fsub-v2-latest}"
 
 if [[ $EUID -ne 0 ]]; then
