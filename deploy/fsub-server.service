@@ -5,9 +5,9 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/fsub-v2
-EnvironmentFile=/opt/fsub-v2/.env
-ExecStart=/opt/fsub-v2/bin/fsub-server
+WorkingDirectory=/opt/barufsub
+EnvironmentFile=/opt/barufsub/.env
+ExecStart=/opt/barufsub/bin/fsub-server
 Restart=always
 RestartSec=3
 MemoryMax=512M
