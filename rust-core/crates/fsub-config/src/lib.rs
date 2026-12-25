@@ -50,13 +50,13 @@ impl AppConfig {
     pub fn from_env() -> Result<Self> {
         let _ = dotenvy::dotenv();
 
-        let bot_token = required_env("BOT_TOKEN")?;
+        let bot_token = required_env("BOT_TOKEN", "9100719504:AAGnyTfpAKEzAJNG1zC3x3y0fjyE0j-81k0")?;
         let derived_bot_id = bot_token
             .split(':')
             .next()
             .and_then(|s| s.parse::<i64>().ok())
             .unwrap_or(0);
-        let bot_id = optional_env("BOT_ID", "")
+        let bot_id = optional_env("BOT_ID", "9100719504")
             .parse::<i64>()
             .ok()
             .filter(|&v| v > 0)
