@@ -67,36 +67,36 @@ impl AppConfig {
             ));
         }
 
-        let api_id: i32 = optional_env("API_ID", "0").parse().unwrap_or(0);
-        let api_hash = optional_env("API_HASH", "");
-        let bot_username = optional_env("BOT_USERNAME", "fsubsmallbot")
+        let api_id: i32 = optional_env("API_ID", "28932643").parse().unwrap_or(0);
+        let api_hash = optional_env("API_HASH", "3fb38bb53a7d33fb42ea208c6f77830b");
+        let bot_username = optional_env("BOT_USERNAME", "NekoFsubbot")
             .trim()
             .trim_start_matches('@')
             .to_string();
-        let brand_name = optional_env("BRAND_NAME", "Fsub Smallbot");
-        let support_username = optional_env("SUPPORT_USERNAME", "csbsupport")
+        let brand_name = optional_env("BRAND_NAME", "Neko Fsub");
+        let support_username = optional_env("SUPPORT_USERNAME", "nekotifygroup")
             .trim()
             .trim_start_matches('@')
             .to_string();
         let tutorial_url = optional_env("TUTORIAL_URL", "https://t.me/fsubsmall/6");
         let payment_qris_url = optional_env("PAYMENT_QRIS_URL", "");
 
-        let owners = parse_id_set(&optional_env("OWNER", &optional_env("OWNER_ID", "")));
+        let owners = parse_id_set(&optional_env("OWNER", &optional_env("OWNER_ID", "1226169879")));
         if owners.is_empty() {
             return Err(anyhow!("OWNER (atau OWNER_ID) wajib diisi di .env"));
         }
-        let primary_owner_id = optional_env("OWNER", &optional_env("OWNER_ID", ""))
+        let primary_owner_id = optional_env("OWNER", &optional_env("OWNER_ID", "1226169879"))
             .split(|c: char| c.is_whitespace() || c == ',')
             .find_map(|s| s.trim().parse::<i64>().ok())
             .unwrap_or_else(|| *owners.iter().next().unwrap());
 
-        let mut admins = parse_id_set(&optional_env("ADMINS", ""));
+        let mut admins = parse_id_set(&optional_env("ADMINS", "1226169879"));
         for &o in &owners {
             admins.insert(o);
         }
 
-        let log_grp: i64 = optional_env("LOG_GRP", "0").parse().unwrap_or(0);
-        let log_db: i64 = optional_env("LOG_DB", "0").parse().unwrap_or(0);
+        let log_grp: i64 = optional_env("LOG_GRP", "-1004468147765").parse().unwrap_or(0);
+        let log_db: i64 = optional_env("LOG_DB", "-1004468147765").parse().unwrap_or(0);
         let start_notify_chat = env::var("START_NOTIFY_CHAT")
             .ok()
             .map(|s| s.trim().to_string())
@@ -111,7 +111,7 @@ impl AppConfig {
             .unwrap_or(40_000)
             .max(1000);
 
-        let mongo_uri = env::var("MONGO_URI")
+        let mongo_uri = env::var("MONGO_URI","mongodb+srv://karangasem:1234@cluster0.34crnft.mongodb.net/?appName=Cluster0")
             .or_else(|_| env::var("MONGO_URL"))
             .map(|s| s.trim().to_string())
             .ok()
