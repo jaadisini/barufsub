@@ -1,4 +1,4 @@
-# Fsub v2 — Pure Rust Multi-FileSharing Bot + Seller Tracking & Web Dashboard
+# baru fsub v2 — Pure Rust Multi-FileSharing Bot + Seller Tracking & Web Dashboard
 
 Migrasi penuh `fsubbeta-main` (Python/Pyrogram) ke **Pure Rust** (`tokio` + `reqwest` HTTP/2 + `axum` + `mongodb` + `redis`) dengan konsumsi RAM sangat rendah (~30–60 MiB untuk ratusan bot sekaligus), **100% fitur tetap dipertahankan**, serta integrasi penuh **Sistem Pencatatan Seller + Web Admin Dashboard + Seller Mini App**.
 
