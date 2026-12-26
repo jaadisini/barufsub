@@ -22,7 +22,7 @@ if [[ -f "./target/release/fsub-server" ]]; then
   echo "==> Menyalin binary lokal ./target/release/fsub-server ..."
   cp -f ./target/release/fsub-server "$BIN_PATH"
 elif [[ -n "$GITHUB_REPO" ]]; then
-  URL="https://github.com/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/fsub-server"
+  URL="https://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@github.com/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/fsub-server"
   echo "==> Mengunduh binary dari $URL ..."
   curl -fsSL "$URL" -o "$BIN_PATH"
 else
